@@ -28,7 +28,7 @@ It is built for integration specialists working with:
 
 ## Quick start
 
-1. Download [`ION_Studio_InforOS_v1.0.html`](./ION_Studio_InforOS_v1.0.html)
+1. Playground https://thekakodkar.github.io/iStudio/
 2. Open it in Chrome, Edge, or Firefox
 3. Load a BOD sample and/or Swagger definition in the sidebar
 4. Map fields, generate Python or XSLT, simulate, export
