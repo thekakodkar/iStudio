@@ -1435,13 +1435,6 @@
             -ms-user-select: text !important;
             user-select: text !important;
         }
-
-        /* UX polish */
-        *{scrollbar-width:thin;scrollbar-color:#475569 transparent}
-        button{cursor:pointer;transition:all .15s ease} button:hover{transform:translateY(-1px);filter:brightness(1.12)} button:active{transform:translateY(0)}
-        button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
-        @media(max-width:900px){body{font-size:15px} .sidebar{width:100%!important;position:static!important} main,.main{margin-left:0!important}}
-
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -7295,12 +7288,6 @@ async function b2bSimulate() {
             </td>
         </tr>
     </table>
-
-<script>
-// UX: shortcuts + theme + sample hint
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();document.querySelectorAll('button').forEach(b=>{if(/export|save/i.test(b.textContent))b.click()})} if(e.key==='?'&&!e.target.matches('input,textarea'))alert('Shortcuts: Ctrl/Cmd+S export/save, ? help')});
-if(!localStorage.getItem('istudio-onboarded')){localStorage.setItem('istudio-onboarded','1');setTimeout(()=>alert('Welcome to ION Studio: load a BOD sample in sidebar, map fields, generate Python/XSLT, export.'),600)}
-</script>
 </body>
 </html>`;
         }
@@ -9386,11 +9373,5 @@ if(!localStorage.getItem('istudio-onboarded')){localStorage.setItem('istudio-onb
         }, true);
     })();
     </script>
-
-<script>
-// UX: shortcuts + theme + sample hint
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();document.querySelectorAll('button').forEach(b=>{if(/export|save/i.test(b.textContent))b.click()})} if(e.key==='?'&&!e.target.matches('input,textarea'))alert('Shortcuts: Ctrl/Cmd+S export/save, ? help')});
-if(!localStorage.getItem('istudio-onboarded')){localStorage.setItem('istudio-onboarded','1');setTimeout(()=>alert('Welcome to ION Studio: load a BOD sample in sidebar, map fields, generate Python/XSLT, export.'),600)}
-</script>
 </body>
 </html>
