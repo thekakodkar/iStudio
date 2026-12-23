@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>v2 · ION Studio · Infor OS Integration · BODtoJSON 3.1</title>
+    <title>ION Studio · Infor OS Integration · BODtoJSON 3.1</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
@@ -1436,11 +1436,20 @@
             user-select: text !important;
         }
 
-        /* iStudio v2 design */
-        body{background:radial-gradient(1100px 650px at 8% -10%,rgba(56,189,248,.5),transparent 60%),radial-gradient(900px 600px at 95% 0,rgba(232,121,249,.35),transparent 55%),linear-gradient(160deg,#020617,#0b1226)!important}
-        .ion-logo{font-size:2.8rem!important;font-weight:850!important}.ion-logo span{background:linear-gradient(90deg,#38bdf8,#818cf8,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-        button{border-radius:14px!important}button:hover{transform:translateY(-2px);filter:brightness(1.15)}
-        input[type=file]{padding:.7rem;background:rgba(56,189,248,.08);border:1px dashed rgba(56,189,248,.55);border-radius:14px;width:100%}
+        /* Design refresh v3 */
+        body{background:radial-gradient(1000px 600px at 10% -10%,rgba(56,189,248,.45),transparent 60%),radial-gradient(900px 600px at 95% 0,rgba(192,132,252,.35),transparent 55%),linear-gradient(160deg,#020617,#0b1226)!important}
+        .ion-logo{font-size:2.6rem!important;font-weight:850!important}
+        .ion-logo span{background:linear-gradient(90deg,#38bdf8,#818cf8,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+        button{border-radius:14px!important;transition:transform .15s,filter .15s}button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+        input[type=file]{padding:.6rem;background:rgba(56,189,248,.08);border:1px dashed rgba(56,189,248,.5);border-radius:14px;width:100%}
+
+        /* Enterprise v2 */
+        body{background:#0b0f14!important;padding:1.25rem!important}
+        .ion-logo{font-size:1.6rem!important;font-weight:700!important;letter-spacing:.5px!important;color:#f8fafc!important}
+        .ion-logo span{color:#60a5fa!important;background:none!important;-webkit-text-fill-color:#60a5fa}
+        .ion-sub{color:#94a3b8!important;font-size:.75rem!important;letter-spacing:1px}
+        button{border-radius:8px!important;box-shadow:none!important}button:hover{transform:none;filter:brightness(1.08)}
+        input[type=file]{border:1px solid #334155;background:#111827;border-radius:8px;padding:.55rem;width:100%}
 </style>
 </head>
 <body oncontextmenu="return false;">
