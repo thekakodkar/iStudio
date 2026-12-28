@@ -1492,6 +1492,36 @@
         .v2-footer-links a:hover{color:#fff}
         .v2-footer-links svg{flex-shrink:0;display:block}
 
+        /* ===== Salesforce-style navbar (menu only) ===== */
+        .sf-nav{position:relative;z-index:60;background:#fff;border:1px solid #d8dde6;border-radius:8px;margin-bottom:1rem;flex-shrink:0;font-family:var(--font-sans)}
+        .sf-nav-bar{display:none;align-items:center;gap:.6rem;padding:.5rem .75rem}
+        .sf-burger{flex:0 0 auto;width:38px;height:34px;padding:0;background:#fff;border:1px solid #c9c9c9;border-radius:6px;color:#032d42;font-size:1.05rem;line-height:1}
+        .sf-current{color:#032d42;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .sf-list{display:flex;align-items:stretch;list-style:none;margin:0;padding:0 .4rem}
+        .sf-item{position:relative;display:flex}
+        .sf-link{flex:0 0 auto;background:none!important;border:none!important;border-bottom:3px solid transparent!important;border-radius:0!important;padding:.72rem .85rem!important;color:#032d42!important;text-align:left!important;justify-content:flex-start}font-size:.86rem;font-weight:500;text-transform:none;letter-spacing:0;white-space:nowrap;cursor:pointer}
+        .sf-link:hover{background:#f3f6f9!important;color:#0176d3!important;transform:none!important;filter:none!important}
+        .sf-item.active>.sf-link{color:#0176d3!important;background:none!important;font-weight:700;border-bottom-color:#0176d3!important}
+        .sf-link,.sf-sub .tab{text-transform:none!important;letter-spacing:0!important}
+        .sf-link::after,.sf-sub .tab::after{display:none!important}
+        .sf-sub li{margin:0;padding:0}
+        .sf-chev{font-size:.65rem;margin-left:.35rem;color:#706e6b}
+        .sf-sub{display:none;position:absolute;top:100%;left:0;min-width:190px;list-style:none;margin:0;padding:.35rem 0;background:#fff;border:1px solid #d8dde6;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(3,45,66,.18)}
+        .sf-item.open>.sf-sub{display:block}
+        @media (hover:hover) and (min-width:861px){.sf-item.has-sub:hover>.sf-sub{display:block}}
+        .sf-sub .tab{display:block;padding:.55rem 1rem!important;color:#032d42!important;background:none!important;text-align:left!important;flex:none!important;font-size:.85rem;font-weight:500;text-transform:none;letter-spacing:0;border:none;border-radius:0;cursor:pointer;white-space:nowrap}
+        .sf-sub .tab:hover{background:#f3f6f9!important;color:#0176d3!important}
+        .sf-sub .tab.active{background:#eef4ff!important;color:#0176d3!important;border-radius:0!important;font-weight:700;box-shadow:inset 3px 0 0 #0176d3}
+        @media (max-width:860px){
+            .sf-nav-bar{display:flex}
+            .sf-list{display:none;flex-direction:column;padding:0;border-top:1px solid #e5e8ee}
+            .sf-nav.mobile-open .sf-list{display:flex}
+            .sf-item{flex-direction:column}
+            .sf-link{width:100%;justify-content:space-between!important;padding:.8rem 1rem!important;border-bottom:1px solid #eef1f5!important;border-left:3px solid transparent!important}
+            .sf-item.active>.sf-link{border-bottom-color:#eef1f5!important;border-left-color:#0176d3!important;background:#eef4ff!important}
+            .sf-sub{position:static;min-width:0;border:none;border-radius:0;box-shadow:none;background:#f7f9fb;padding:0}
+            .sf-sub .tab{padding:.7rem 1rem .7rem 1.8rem!important;border-bottom:1px solid #eef1f5!important}
+        }
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -1608,16 +1638,27 @@
                     </button>
                 </div>
             </div>
-                        <div class="tabs">
-                <div class="tab active" onclick="switchTab('mapper', this)">Outbound Map</div>
-                <div class="tab" onclick="switchTab('xslt', this)">Gateway Engine</div>
-                <div class="tab" onclick="switchTab('python', this)">Agentic Engine</div>
-                <div class="tab j2j-tab" onclick="switchTab('j2j', this)">JSON → JSON</div>
-                <div class="tab inbound-tab" onclick="switchTab('inbound', this)">Inbound API ➔ ERP</div>
-                <div class="tab b2b-tab" onclick="switchTab('b2b', this)">BOD ↔ BOD</div>
-                <div class="tab schema-tab" onclick="switchTab('schema', this)">Object Schema</div>
-                <div class="tab pulse-tab" onclick="switchTab('pulse', this)" style="margin-left: auto;">ION Pulse Email Studio</div>
-            </div>
+            <nav class="sf-nav" id="sfNav" aria-label="Main">
+                <div class="sf-nav-bar">
+                    <button type="button" class="sf-burger" aria-label="Open menu" aria-expanded="false" onclick="toggleSfNav(this)">&#9776;</button>
+                    <span class="sf-current" id="sfCurrent">Outbound &middot; Mapper</span>
+                </div>
+                <ul class="sf-list">
+                    <li class="sf-item has-sub active" data-nav="outbound">
+                        <button type="button" class="sf-link" aria-haspopup="true" aria-expanded="false" onclick="toggleSfSub(this)">Outbound<span class="sf-chev">&#9662;</span></button>
+                        <ul class="sf-sub">
+                            <li><div class="tab active" onclick="switchTab('mapper', this)">Mapper</div></li>
+                            <li><div class="tab" onclick="switchTab('xslt', this)">XSLT</div></li>
+                            <li><div class="tab" onclick="switchTab('python', this)">Python</div></li>
+                        </ul>
+                    </li>
+                    <li class="sf-item" data-nav="inbound"><button type="button" class="sf-link tab inbound-tab" onclick="switchTab('inbound', this)">Inbound</button></li>
+                    <li class="sf-item" data-nav="b2b"><button type="button" class="sf-link tab b2b-tab" onclick="switchTab('b2b', this)">BODtoBOD</button></li>
+                    <li class="sf-item" data-nav="j2j"><button type="button" class="sf-link tab j2j-tab" onclick="switchTab('j2j', this)">JSONtoJSON</button></li>
+                    <li class="sf-item" data-nav="schema"><button type="button" class="sf-link tab schema-tab" onclick="switchTab('schema', this)">Schema</button></li>
+                    <li class="sf-item" data-nav="pulse"><button type="button" class="sf-link tab pulse-tab" onclick="switchTab('pulse', this)">Pulse</button></li>
+                </ul>
+            </nav>
 
             <!-- OUTBOUND MAPPER -->
             <div id="tab-mapper" class="tab-content active">
@@ -2494,6 +2535,23 @@ NOTIFICATION_PRIORITY = NOTIFICATION
         /** arrayKey -> [childFieldNames] that must be non-empty or the whole item is skipped */
         let outboundItemGates = {};
 
+
+        function toggleSfNav(btn) {
+            const nav = document.getElementById('sfNav');
+            const open = nav.classList.toggle('mobile-open');
+            if (btn) btn.setAttribute('aria-expanded', open);
+        }
+        function toggleSfSub(btn) {
+            const item = btn.closest('.sf-item');
+            const open = item.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open);
+        }
+        document.addEventListener('click', e => {
+            if (!e.target.closest('#sfNav')) {
+                document.querySelectorAll('.sf-item.open').forEach(i => i.classList.remove('open'));
+            }
+        });
+
         function switchTab(tabId, el) {
             try { if (tabId === 'pulse') setTimeout(wirePulseCardCollapses, 0); } catch (e) {}
             try { if (tabId === 'schema') { schemaOnTypeChange(); schemaRenderFields(); schemaRefreshPreview(); } } catch (e) {}
@@ -2502,6 +2560,13 @@ NOTIFICATION_PRIORITY = NOTIFICATION
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             if (el) el.classList.add('active');
             document.getElementById(`tab-${tabId}`).classList.add('active');
+            const sfParent = { mapper:'outbound', xslt:'outbound', python:'outbound' }[tabId] || tabId;
+            document.querySelectorAll('.sf-item').forEach(i => i.classList.toggle('active', i.dataset.nav === sfParent));
+            document.querySelectorAll('.sf-item.open').forEach(i => i.classList.remove('open'));
+            const sfNav = document.getElementById('sfNav');
+            if (sfNav) sfNav.classList.remove('mobile-open');
+            const sfCur = document.getElementById('sfCurrent');
+            if (sfCur && el) sfCur.textContent = (sfParent === 'outbound' ? 'Outbound \u00b7 ' : '') + el.textContent.trim();
             
             if (tabId === 'xslt' || tabId === 'python') updateGenerators();
             if (tabId === 'inbound') updateInboundGenerators();
