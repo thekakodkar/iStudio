@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ION Studio · Infor OS Integration · BODtoJSON 3.1</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -1418,7 +1418,23 @@
             transform: translateY(-1px);
         }
 
-        /* Content protection removed — standard browser selection restored */
+        /* ===== Content Protection ===== */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        /* Allow selection/copying inside the interactive editors and inputs so the tool remains usable */
+        textarea, input, select, [contenteditable="true"],
+        .map-grid input, .expr-token, .j2j-row input,
+        .schema-preview, #xsltOutput, #pythonOutput, #inboundPythonOutput,
+        #j2jPython, #j2jSampleOut, #b2bXslt, #b2bSim {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
 
         /* Design refresh v3 */
         body{background:radial-gradient(1000px 600px at 10% -10%,rgba(56,189,248,.45),transparent 60%),radial-gradient(900px 600px at 95% 0,rgba(192,132,252,.35),transparent 55%),linear-gradient(160deg,#020617,#0b1226)!important}
@@ -1457,627 +1473,28 @@
 
         .v2-footer{z-index:9999!important;opacity:1!important;visibility:visible!important}
         .linkedin-fab{display:none!important}
+        .tabs{flex-wrap:wrap!important;overflow:visible!important}
+        .tab{font-size:.82rem!important;padding:.5rem .75rem!important}
 .v2-footer{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:99999!important;display:flex!important}
         .v2-footer{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:99999!important;display:flex!important;justify-content:space-between;padding:.6rem 1rem;background:#0d131c;border-top:1px solid #263445;color:#a3b0c2;font-size:.8rem}
         .v2-footer a{color:#e2e8f0;text-decoration:none}
         .linkedin-fab{display:none!important}
         body{padding-bottom:3.2rem!important}
 
+        .tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:thin}
+        .tab{font-size:.78rem!important;padding:.45rem .65rem!important;letter-spacing:.2px}
+
+        .tabs{flex-wrap:wrap!important;overflow:visible!important}
+        .tab{flex:1 1 auto;text-align:center}
         .v2-footer a{font-weight:700}
         .v2-footer-links{display:inline-flex;align-items:center;gap:.9rem}
         .v2-footer-links a{display:inline-flex;align-items:center;gap:.35rem;color:#cbd5e1;text-decoration:none;font-weight:700}
         .v2-footer-links a:hover{color:#fff}
         .v2-footer-links svg{flex-shrink:0;display:block}
 
-
-        /* Extra mobile IDE polish */
-        @media (max-width: 860px) {
-            body { padding: 0.5rem !important; padding-bottom: 4rem !important; }
-            .main-panel { padding: 0.75rem !important; border-radius: 12px; }
-            .mapper-header { flex-direction: column; align-items: stretch; gap: 0.6rem; }
-            .mapper-header > div { justify-content: flex-start; }
-            .pulse-grid { grid-template-columns: 1fr !important; }
-            .split-view { grid-template-columns: 1fr !important; }
-            .mobile-topbar {
-                background: rgba(16, 22, 31, 0.95) !important;
-                border: 1px solid #263445 !important;
-                border-radius: 12px !important;
-                padding: 0.6rem 0.85rem !important;
-                margin-bottom: 0.6rem !important;
-            }
-            .mobile-topbar .ion-logo { font-size: 1rem !important; letter-spacing: 1px; }
-        }
-
-    
-        .mapper-header.clean {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.7rem 1rem !important;
-            background: rgba(16, 22, 31, 0.6) !important;
-            border: 1px solid #263445 !important;
-            border-radius: 12px !important;
-            margin-bottom: 0.85rem !important;
-        }
-        .module-title {
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            min-width: 0;
-        }
-        .module-name {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #edf2f8;
-            letter-spacing: 0.4px;
-        }
-        .module-hint {
-            font-size: 0.68rem;
-            color: #94a3b8;
-            font-weight: 500;
-        }
-        .module-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            flex-wrap: wrap;
-            flex-shrink: 0;
-        }
-        .toggle-label.compact {
-            font-size: 0.68rem !important;
-            padding: 0.25rem 0.5rem;
-            background: rgba(255,255,255,0.04);
-            border-radius: 6px;
-        }
-        /* Reduce visual noise in sub-bars */
-        .inbound-subbar {
-            padding: 0.4rem 0.55rem !important;
-            margin-bottom: 0.7rem !important;
-            background: rgba(9,9,11,0.5) !important;
-        }
-        .inbound-pill {
-            padding: 0.4rem 0.75rem !important;
-            font-size: 0.7rem !important;
-        }
-        /* Cleaner editor heads */
-        .editor-col-head {
-            padding-bottom: 0.4rem !important;
-            margin-bottom: 0.35rem !important;
-        }
-        .editor-col-head h3 {
-            font-size: 0.78rem !important;
-            font-weight: 600 !important;
-        }
-        /* Tighter pulse subtabs */
-        .pulse-subtabs {
-            padding: 0.3rem !important;
-            gap: 0.3rem !important;
-        }
-        .pulse-subtab {
-            padding: 0.5rem 0.4rem !important;
-            font-size: 0.7rem !important;
-        }
-        @media (max-width: 860px) {
-            .mapper-header.clean {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.6rem;
-            }
-            .module-actions {
-                justify-content: flex-start;
-            }
-        }
-
-    
-        /* ===== OUTBOUND SUB-NAV (Map / Gateway / Agentic) ===== */
-        .outbound-subnav {
-            display: flex;
-            gap: 0.3rem;
-            background: rgba(9,9,11,0.6);
-            padding: 0.25rem;
-            border-radius: 8px;
-            border: 1px solid #263445;
-            flex-shrink: 0;
-        }
-        .outbound-sub {
-            padding: 0.4rem 0.75rem;
-            font-size: 0.7rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 6px;
-            background: transparent;
-            color: #94a3b8;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-        .outbound-sub:hover { color: #fff; background: rgba(255,255,255,0.06); }
-        .outbound-sub.active {
-            background: #1d4ed8;
-            color: #fff;
-        }
-        /* Shared left config note for J2J / B2B */
-        .shared-config-note {
-            font-size: 0.68rem;
-            color: #94a3b8;
-            background: rgba(16,22,31,0.5);
-            border: 1px dashed #334155;
-            border-radius: 8px;
-            padding: 0.4rem 0.7rem;
-            margin-bottom: 0.6rem;
-        }
-        @media (max-width: 860px) {
-            .outbound-subnav { width: 100%; justify-content: center; }
-            .mapper-header.clean { flex-wrap: wrap; }
-        }
-
-    
-        .persistent-subnav {
-            display: flex;
-            gap: 0.3rem;
-            background: rgba(9,9,11,0.7);
-            padding: 0.35rem;
-            border-radius: 10px;
-            border: 1px solid #263445;
-            margin-bottom: 0.75rem;
-            width: fit-content;
-        }
-        .persistent-subnav .outbound-sub { padding: 0.45rem 0.9rem; }
-        .config-mode { display: flex; flex-direction: column; gap: 0.75rem; }
-
-    
-        .inline-subnav {
-            display: inline-flex;
-            gap: 0.2rem;
-            background: rgba(9,9,11,0.6);
-            padding: 0.2rem;
-            border-radius: 7px;
-            border: 1px solid #263445;
-            flex-shrink: 0;
-        }
-        .inline-subnav .outbound-sub {
-            padding: 0.32rem 0.6rem;
-            font-size: 0.68rem;
-        }
-        .pulse-subtabs { gap: 0.25rem !important; padding: 0.25rem !important; }
-        .pulse-subtab { padding: 0.4rem 0.35rem !important; font-size: 0.68rem !important; }
-        .btn-schema { padding: 0.4rem 0.7rem !important; font-size: 0.7rem !important; }
-        .mapper-header.clean { padding: 0.55rem 0.85rem !important; }
-        .module-actions { gap: 0.35rem !important; }
-
-    
-        .icon-nav {
-            display: flex;
-            gap: 0.35rem;
-            background: rgba(16,22,31,0.7);
-            padding: 0.35rem;
-            border-radius: 12px;
-            border: 1px solid #263445;
-            margin-bottom: 0.7rem;
-            width: fit-content;
-            max-width: 100%;
-            overflow-x: auto;
-        }
-        .icon-nav-btn {
-            position: relative;
-            width: 46px;
-            height: 46px;
-            border: none;
-            border-radius: 10px;
-            background: transparent;
-            color: #94a3b8;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.15s;
-            flex-shrink: 0;
-        }
-        .icon-nav-btn:hover { background: rgba(59,130,246,0.15); color: #fff; }
-        .icon-nav-btn.active { background: #1d4ed8; color: #fff; }
-        .icon-nav-ico { font-size: 1.25rem; line-height: 1; }
-        .icon-nav-tip {
-            position: absolute;
-            bottom: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0f172a;
-            color: #e2e8f0;
-            font-size: 0.68rem;
-            font-weight: 600;
-            padding: 0.25rem 0.5rem;
-            border-radius: 6px;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.15s;
-            border: 1px solid #334155;
-            z-index: 20;
-        }
-        .icon-nav-btn:hover .icon-nav-tip { opacity: 1; }
-        .persistent-out-sub {
-            display: flex;
-            gap: 0.25rem;
-            background: rgba(9,9,11,0.6);
-            padding: 0.25rem;
-            border-radius: 8px;
-            border: 1px solid #263445;
-            margin-bottom: 0.6rem;
-            width: fit-content;
-        }
-        .persistent-out-sub .outbound-sub { padding: 0.35rem 0.7rem; font-size: 0.7rem; }
-        @media (max-width: 860px) {
-            .icon-nav { width: 100%; justify-content: space-between; }
-            .icon-nav-btn { width: 42px; height: 42px; }
-            .icon-nav-tip { display: none; }
-        }
-
-    
-        /* Professional tight module chrome */
-        .mapper-header.clean { padding: 0.5rem 0.75rem !important; margin-bottom: 0.5rem !important; }
-        .inbound-subbar { padding: 0.35rem 0.5rem !important; margin-bottom: 0.5rem !important; }
-        .inbound-pill { padding: 0.35rem 0.65rem !important; font-size: 0.68rem !important; }
-        .pulse-subtabs { gap: 0.2rem !important; padding: 0.2rem !important; }
-        .pulse-subtab { padding: 0.35rem 0.3rem !important; font-size: 0.66rem !important; }
-        .pulse-fold-bar { padding: 0.3rem 0 !important; font-size: 0.65rem; }
-        .module-name { font-size: 0.78rem !important; }
-        .module-hint { font-size: 0.64rem !important; }
-
-    
-        /* Consistent module header across all modules */
-        .mapper-header.clean {
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            gap: 0.75rem !important;
-            padding: 0.55rem 0.9rem !important;
-            margin-bottom: 0.65rem !important;
-            background: rgba(16, 22, 31, 0.65) !important;
-            border: 1px solid #263445 !important;
-            border-radius: 12px !important;
-            flex-wrap: wrap;
-        }
-        .mapper-header.clean .module-title { flex: 0 0 auto; }
-        .mapper-header.clean .inline-subnav { flex: 0 0 auto; }
-        .mapper-header.clean .module-actions { flex: 0 0 auto; margin-left: auto; }
-        .inline-subnav {
-            display: inline-flex;
-            gap: 0.2rem;
-            background: rgba(9,9,11,0.55);
-            padding: 0.2rem;
-            border-radius: 8px;
-            border: 1px solid #334155;
-        }
-        .inline-subnav .outbound-sub,
-        .inbound-pill {
-            padding: 0.35rem 0.7rem !important;
-            font-size: 0.7rem !important;
-            border-radius: 6px;
-        }
-
-    
-        /* Final consistent polish */
-        .persistent-out-sub {
-            margin: 0 0 0.5rem 0 !important;
-            display: flex !important;
-        }
-        .mapper-header.clean {
-            min-height: 48px;
-        }
-        .module-actions { display: flex; align-items: center; gap: 0.35rem; }
-        .inbound-pane { display: none; }
-        .inbound-pane.active { display: flex; }
-        .pulse-subtabs { grid-template-columns: repeat(4, 1fr) !important; }
-        @media (max-width: 700px) {
-            .pulse-subtabs { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-
-    
-        /* sub-nav visibility restored — see enterprise nav block */
-
-    
-        /* Better top menu positioning */
-        .icon-nav {
-            display: flex !important;
-            justify-content: center !important;
-            gap: 0.5rem !important;
-            margin: 0 auto 0.85rem auto !important;
-            width: fit-content !important;
-            max-width: 100%;
-            padding: 0.4rem 0.6rem !important;
-            background: rgba(16, 22, 31, 0.8) !important;
-            border: 1px solid #263445 !important;
-            border-radius: 14px !important;
-        }
-        .icon-nav-btn {
-            width: 48px !important;
-            height: 44px !important;
-            border-radius: 10px !important;
-        }
-        .icon-nav-btn.active {
-            background: #1d4ed8 !important;
-            box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.4);
-        }
-        /* B2B cleaner workspace */
-        #tab-b2b .mapper-header.clean { margin-bottom: 0.6rem; }
-        #tab-b2b .b2b-code { margin-top: 0.75rem; }
-        @media (max-width: 860px) {
-            .icon-nav { width: 100% !important; justify-content: space-around !important; }
-            .icon-nav-btn { width: 42px !important; height: 40px !important; }
-        }
-
-
-        :root {
-            --bg-elevated: #182231;
-            --text-primary: #eef2f7;
-            --border-subtle: #223041;
-            --accent: #1d4ed8;
-            --status-ok: #34d399;
-            --status-warn: #fbbf24;
-            --status-error: #f87171;
-        }
-        /* ============================================================
-           Workbench shell — single source of navigation
-           No !important. Unique classes so legacy overrides do not apply.
-           ============================================================ */
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            justify-content: flex-start;
-            overflow-x: hidden;
-        }
-        .app-bar {
-            position: sticky;
-            top: 0;
-            z-index: 80;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            height: 68px;
-            width: 100%;
-            max-width: 100%;
-            padding: 0 0.9rem;
-            margin: 0 0 0.35rem;
-            background: #10161f;
-            border-bottom: 1px solid #223041;
-            box-sizing: border-box;
-        }
-        .app-bar-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            min-width: 0;
-            flex: 0 0 auto;
-        }
-        .app-brand-text { display: flex; flex-direction: column; min-width: 0; }
-        .app-bar .ion-logo { font-size: 1.05rem; letter-spacing: 0.4px; line-height: 1.1; }
-        .app-workspace {
-            font-size: 0.68rem;
-            color: #8fa0b5;
-            letter-spacing: 0.3px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 160px;
-        }
-        .app-icon-btn, .app-util {
-            height: 34px;
-            padding: 0 0.7rem;
-            border-radius: 8px;
-            border: 1px solid #223041;
-            background: #151e2a;
-            color: #e8eef6;
-            font-family: inherit;
-            font-size: 0.74rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.35rem;
-        }
-        .app-icon-btn { width: 34px; padding: 0; }
-        .app-icon-btn svg { width: 16px; height: 16px; }
-        .app-icon-btn:hover, .app-util:hover { border-color: #3b82f6; color: #fff; }
-        .app-util:disabled { opacity: 0.4; cursor: not-allowed; }
-        .app-util-primary { background: #1d4ed8; border-color: transparent; color: #fff; }
-        .app-util-primary:hover { background: #2563eb; }
-        .app-icon-btn:focus-visible, .app-util:focus-visible, .app-tab:focus-visible, .sub-tab:focus-visible {
-            outline: 2px solid #60a5fa;
-            outline-offset: 1px;
-        }
-        .app-tabs {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            flex: 1 1 auto;
-            min-width: 0;
-            overflow-x: auto;
-            scrollbar-width: thin;
-        }
-        .app-tab {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            height: 36px;
-            padding: 0 0.75rem;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: #a3b0c2;
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .app-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
-        .app-tab:hover { background: rgba(36, 86, 166, 0.35); color: #fff; }
-        .app-tab.active, .app-tab[aria-current="page"] { background: #1d4ed8; color: #fff; }
-        .app-bar-actions { display: flex; align-items: center; gap: 0.4rem; flex: 0 0 auto; }
-
-        .sub-bar {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            height: 40px;
-            width: 100%;
-            max-width: 100%;
-            padding: 0 0.9rem;
-            margin: 0 0 0.5rem;
-            background: #0e141c;
-            border-bottom: 1px solid #223041;
-            box-sizing: border-box;
-        }
-        .sub-bar[hidden] { display: none; }
-        .sub-group { display: flex; align-items: center; gap: 2px; }
-        .sub-group[hidden] { display: none; }
-        .sub-tab {
-            height: 28px;
-            padding: 0 0.7rem;
-            border: none;
-            border-radius: 6px;
-            background: transparent;
-            color: #a3b0c2;
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .sub-tab:hover { color: #fff; background: rgba(36, 86, 166, 0.3); }
-        .sub-tab.active { background: #1d4ed8; color: #fff; }
-        .sub-bar-hint { margin-left: auto; font-size: 0.68rem; color: #8fa0b5; white-space: nowrap; }
-
-        .inspector-status {
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            padding: 0.55rem 0.7rem;
-            background: #10161f;
-            border: 1px solid #223041;
-            border-radius: 8px;
-        }
-        .inspector-kicker { font-size: 0.68rem; font-weight: 700; color: #93c5fd; letter-spacing: 0.4px; text-transform: uppercase; }
-        .inspector-detail { font-size: 0.68rem; color: #8fa0b5; }
-
-        .workspace { width: 100%; max-width: 1760px; margin: 0 auto; min-width: 0; }
-        .panel { height: calc(100vh - 68px - 40px - 56px); min-width: 0; }
-        .tab-content.active { min-height: 0; overflow: hidden; }
-        .mapper-split-container, .split-view, .inbound-workspace-grid, .pulse-grid { min-height: 0; }
-        .bod-tree-body, .map-grid { overflow: auto; }
-        .mobile-topbar { display: none; }
-
-        .app-domain {
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            color: #6b7c90;
-            padding: 0 0.35rem 0 0.55rem;
-            flex-shrink: 0;
-        }
-        .nav-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: #3a4658; flex-shrink: 0;
-        }
-        .app-tab.loaded .nav-dot { background: var(--status-ok); }
-        .app-tab.has-rules .nav-dot { box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35); }
-        .crumb-bar {
-            display: flex; align-items: center; gap: 0.4rem;
-            height: 28px; width: 100%; max-width: 100%;
-            padding: 0 0.9rem; margin: 0 0 0.45rem;
-            font-size: 0.68rem; color: #8fa0b5;
-            overflow: hidden; white-space: nowrap;
-        }
-        .crumb-domain, .crumb-mode { color: #cbd5e1; font-weight: 600; }
-        .crumb-item { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-        .crumb-sep { color: #3a4658; }
-        .os-toast.level-warn { border-color: rgba(251, 191, 36, 0.6); }
-        .os-toast.level-error { border-color: rgba(248, 113, 113, 0.7); }
-        .os-toast.level-ok { border-color: rgba(52, 211, 153, 0.6); }
-
-        @media (max-width: 1280px) {
-            .app-tab { padding: 0 0.55rem; font-size: 0.72rem; }
-            .app-workspace { display: none; }
-        }
-        @media (max-width: 1024px) {
-            .app-domain { display: none; }
-            .crumb-item { max-width: 120px; }
-        }
-        @media (max-width: 860px) {
-            .app-bar { height: 60px; gap: 0.4rem; padding: 0 0.55rem; }
-            .app-tab .nav-label { display: none; }
-            .app-tab { width: 36px; padding: 0; justify-content: center; }
-            .app-util { padding: 0 0.5rem; font-size: 0.68rem; }
-            .sub-bar { height: 38px; padding: 0 0.55rem; }
-            .sub-bar-hint { display: none; }
-            .crumb-bar { display: none; }
-        }
-        @media (max-width: 390px) {
-            .app-util:not(.app-util-primary) { display: none; }
-        }
-
-            /* === iStudio consistency pass: one slim header, selections in left menu === */
-        body{padding:.6rem .6rem 2.6rem!important;background:#0a0e13!important}
-        .app-bar{display:flex;align-items:center;gap:.75rem;height:48px;padding:0 .75rem;margin:0 0 .6rem;background:#0e141c;border:1px solid #223041;border-radius:10px}
-        .app-bar-brand{display:flex;align-items:center;gap:.6rem;min-width:0}
-        .app-brand-text{display:flex!important;flex-direction:row!important;align-items:center;gap:.6rem;white-space:nowrap}
-        .app-bar .ion-logo{font-size:1.15rem!important}
-        .app-tagline{color:#8fa0b5;font-size:.72rem}
-        .app-workspace{color:#cbd5e1;font-size:.72rem;font-weight:600;border:1px solid #2a3a4d;border-radius:999px;padding:.15rem .55rem}
-        .app-bar-actions{margin-left:auto;display:flex;gap:.45rem}
-        .app-util{text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
-        .workspace{gap:.6rem}
-        .config-panel{padding:.75rem!important}
-        .sidebar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem}
-        .sidebar-heading,.side-section-label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fa0b5}
-        .side-section-label{margin:.8rem 0 .35rem}
-        .side-nav{display:flex;flex-direction:column;gap:.15rem;width:100%;align-items:stretch;background:none!important;border:none!important;padding:0!important;overflow:visible!important}
-        .nav-group{display:flex;flex-direction:column;gap:.15rem;width:100%}
-        .nav-group-head{display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:#8fa0b5;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .4rem .2rem;cursor:pointer;text-align:left}
-        .nav-group.collapsed .app-tab{display:none}
-        .nav-group.collapsed .nav-group-head span{transform:rotate(-90deg)}
-        .side-nav .app-tab{display:flex;align-items:center;justify-content:flex-start;gap:.55rem;width:100%;text-align:left;padding:.5rem .6rem!important;border-radius:8px!important;text-transform:none!important;letter-spacing:0!important;font-size:.85rem}
-        .side-nav .app-tab svg{width:16px;height:16px;flex:0 0 auto}
-        .side-nav .app-tab.active{background:#1d4ed8!important;color:#fff!important}
-        .sub-bar{background:none!important;border:none!important;padding:0!important;margin:0!important;display:block}
-        .sub-group{display:flex;flex-wrap:wrap;gap:.3rem}
-        .sub-group[hidden]{display:none!important}
-        .sub-tab{padding:.4rem .65rem!important;border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-size:.8rem}
-        .inspector-status{margin-top:.2rem}
-        .mapper-header.clean{text-transform:none}
-        .module-name{text-transform:none!important;letter-spacing:0!important}
-        #tab-pulse .pulse-subtabs{display:none!important}
-        .mobile-topbar{display:none}
-        @media (max-width:860px){
-          .app-tagline{display:none}
-          .mobile-topbar{display:flex;justify-content:flex-start;margin-bottom:.5rem}
-          .app-bar{height:46px}
-        }
-        @media (max-width:480px){ .app-workspace{display:none} }
 </style>
 </head>
-<body>
-
-    <header class="app-bar" id="appBar">
-        <div class="app-bar-brand">
-            <button type="button" class="app-icon-btn" id="appSidebarToggle" onclick="toggleSidebar()" aria-label="Toggle inspector" title="Toggle inspector">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
-            </button>
-            <div class="app-brand-text">
-                <div class="ion-logo">ION <span>Studio</span></div>
-                <span class="app-tagline">Infor OS integration workspace</span><span class="app-workspace" id="appWorkspaceLabel">Outbound</span>
-            </div>
-        </div>
-        <div class="app-bar-actions">
-            <button type="button" class="app-util" onclick="openMappingHistoryModal()" aria-label="History">History</button>
-            <button type="button" class="app-util app-util-primary" id="appBtnZip" onclick="generatePackage()" disabled aria-label="Export integration ZIP">Export .ZIP</button>
-        </div>
-    </header>
+<body oncontextmenu="return false;">
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileSidebar()"></div>
 
@@ -2085,92 +1502,26 @@
         <!-- CONFIG PANEL (SLIDE-COLLAPSIBLE WITH ICON RAIL) -->
         <div class="panel config-panel" id="configPanel">
             <div class="sidebar-top">
-                <span class="sidebar-heading">Modules</span>
-                <button type="button" class="btn-sidebar-toggle" id="btnSidebarToggle" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Collapse or expand sidebar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <div class="brand-header">
+                    <div class="ion-logo">ION <span>Studio</span></div>
+                    <div class="ion-sub">By an Infor professional, for Infor OS</div>
+                    <div class="brand-linkedin-wrap">
+                        <a href="https://www.linkedin.com/in/thekakodkar/" target="_blank" rel="noopener noreferrer" class="linkedin-connect-btn" title="Connect with me on LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <span>Connect</span>
+                        </a>
+                    </div>
+                </div>
+                <button type="button" class="btn-sidebar-toggle" id="btnSidebarToggle" onclick="toggleSidebar()" title="Collapse / Expand Sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
                 </button>
             </div>
-        <nav class="app-tabs side-nav" id="mainIconNav" role="tablist" aria-label="Modules">
-            <div class="nav-group"><button type="button" class="nav-group-head" aria-expanded="true" onclick="toggleNavGroup(this)">API<span aria-hidden="true">▾</span></button>
-
-            <button type="button" role="tab" class="app-tab module-nav-btn active" data-tab="mapper" data-domain="API" aria-current="page" aria-selected="true" aria-controls="tab-mapper" aria-label="Outbound" title="Outbound — BOD to API  (Alt+1)" onclick="selectNavItem(this, 'mapper')">
-                <span class="nav-dot" id="dot-mapper" aria-hidden="true"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-                <span class="nav-label">Outbound</span>
-            </button>
-            <button type="button" role="tab" class="app-tab module-nav-btn" data-tab="inbound" data-domain="API" aria-selected="false" aria-controls="tab-inbound" aria-label="Inbound" title="Inbound — JSON to BOD  (Alt+2)" onclick="selectNavItem(this, 'inbound')">
-                <span class="nav-dot" id="dot-inbound" aria-hidden="true"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17"/><path d="M17 17H7V7"/></svg>
-                <span class="nav-label">Inbound</span>
-            </button>
-            </div>
-<div class="nav-group"><button type="button" class="nav-group-head" aria-expanded="true" onclick="toggleNavGroup(this)">Transform<span aria-hidden="true">▾</span></button>
-
-            <button type="button" role="tab" class="app-tab module-nav-btn" data-tab="b2b" data-domain="Transform" aria-selected="false" aria-controls="tab-b2b" aria-label="BOD ↔ BOD" title="BOD to BOD  (Alt+3)" onclick="selectNavItem(this, 'b2b')">
-                <span class="nav-dot" id="dot-b2b" aria-hidden="true"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><path d="M3 12h18"/></svg>
-                <span class="nav-label">BOD ↔ BOD</span>
-            </button>
-            <button type="button" role="tab" class="app-tab module-nav-btn" data-tab="j2j" data-domain="Transform" aria-selected="false" aria-controls="tab-j2j" aria-label="JSON → JSON" title="JSON to JSON  (Alt+4)" onclick="selectNavItem(this, 'j2j')">
-                <span class="nav-dot" id="dot-j2j" aria-hidden="true"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>
-                <span class="nav-label">JSON → JSON</span>
-            </button>
-            </div>
-<div class="nav-group"><button type="button" class="nav-group-head" aria-expanded="true" onclick="toggleNavGroup(this)">Governance<span aria-hidden="true">▾</span></button>
-
-            <button type="button" role="tab" class="app-tab module-nav-btn" data-tab="schema" data-domain="Governance" aria-selected="false" aria-controls="tab-schema" aria-label="Schema" title="Data Catalog Schema  (Alt+5)" onclick="selectNavItem(this, 'schema')">
-                <span class="nav-dot" id="dot-schema" aria-hidden="true"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                <span class="nav-label">Schema</span>
-            </button>
-            <button type="button" role="tab" class="app-tab module-nav-btn" data-tab="pulse" data-domain="Governance" aria-selected="false" aria-controls="tab-pulse" aria-label="Pulse" title="Pulse Templates  (Alt+6)" onclick="selectNavItem(this, 'pulse')">
-                <span class="nav-dot" id="dot-pulse" aria-hidden="true"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span class="nav-label">Pulse</span>
-            </button>
-        </div>
-</nav>
-            <div class="side-section-label">View</div>
-    <div class="sub-bar" id="sharedSubBar" role="tablist" aria-label="Module views">
-        <div class="sub-group" id="subOutbound" data-for="outbound">
-            <button type="button" role="tab" class="sub-tab active" data-sub="mapper" aria-selected="true" onclick="switchOutboundSub('mapper', this)">Mapper</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="xslt" aria-selected="false" onclick="switchOutboundSub('xslt', this)">XSLT</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="python" aria-selected="false" onclick="switchOutboundSub('python', this)">Python</button>
-        </div>
-        <div class="sub-group" id="subInbound" data-for="inbound" hidden>
-            <button type="button" role="tab" class="sub-tab inbound-pill active" id="inPill-map" data-sub="map" aria-selected="true" onclick="switchInboundView('map', this)">Mapper</button>
-            <button type="button" role="tab" class="sub-tab inbound-pill" id="inPill-gateway" data-sub="gateway" aria-selected="false" onclick="switchInboundView('gateway', this)">Gateway</button>
-            <button type="button" role="tab" class="sub-tab inbound-pill" id="inPill-agentic" data-sub="agentic" aria-selected="false" onclick="switchInboundView('agentic', this)">Agent</button>
-        </div>
-        <div class="sub-group" id="subB2b" data-for="b2b" hidden>
-            <button type="button" role="tab" class="sub-tab active" data-sub="map" aria-selected="true" onclick="switchModuleView('b2b','map',this);syncViewTabs(this)">Mapper</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="gateway" aria-selected="false" onclick="switchModuleView('b2b','gateway',this);syncViewTabs(this)">XSLT</button>
-        </div>
-        <div class="sub-group" id="subJ2j" data-for="j2j" hidden>
-            <button type="button" role="tab" class="sub-tab active" data-sub="map" aria-selected="true" onclick="switchModuleView('j2j','map',this);syncViewTabs(this)">Mapper</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="gateway" aria-selected="false" onclick="switchModuleView('j2j','gateway',this);syncViewTabs(this)">Python</button>
-        </div>
-        <div class="sub-group" id="subSchema" data-for="schema" hidden>
-            <button type="button" role="tab" class="sub-tab active" data-sub="sample" aria-selected="true" onclick="schemaView('sample',this)">Sample</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="preview" aria-selected="false" onclick="schemaView('preview',this)">Preview</button>
-        </div>
-        <div class="sub-group" id="subPulse" data-for="pulse" hidden>
-            <button type="button" role="tab" class="sub-tab active" data-sub="workflow" aria-selected="true" onclick="pulseView('workflow',this)">Workflow</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="brand" aria-selected="false" onclick="pulseView('brand',this)">Brand</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="actions" aria-selected="false" onclick="pulseView('actions',this)">Actions</button>
-            <button type="button" role="tab" class="sub-tab" data-sub="previewdata" aria-selected="false" onclick="pulseView('previewdata',this)">Sample</button>
-        </div>
-    </div>
-            <div class="side-section-label">Inputs</div>
 
             <!-- EXPANDED SIDEBAR CONTENT -->
-            <div class="inspector-status" id="inspectorStatus">
-                <span class="inspector-kicker" id="inspectorKicker">Outbound</span>
-                <span class="inspector-detail" id="inspectorDetail">Swagger · Endpoint · BOD</span>
-            </div>
             <div class="sidebar-expanded-body">
-                <div class="step-group config-mode" data-mode="outbound">
+                <div class="step-group">
                     <label class="step-label">
                         <span class="step-label-left">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2"/><path d="M14 17l2-2-2-2"/></svg>
@@ -2181,7 +1532,7 @@
                     <input type="file" id="swaggerFile" accept=".json" onchange="processSwagger()">
                     <div id="swaggerFileNameBadge" style="font-size:0.7rem; color:#60a5fa; font-family:var(--font-mono); margin-top:0.4rem; display:none; word-break:break-all;"></div>
                 </div>
-                <div class="step-group combo-box config-mode" data-mode="outbound" id="endpointCombo">
+                <div class="step-group combo-box" id="endpointCombo">
                     <label class="step-label">
                         <span class="step-label-left">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 12h6m6 0h6"/><path d="M12 3v6m0 6v6"/></svg>
@@ -2191,7 +1542,7 @@
                     <input type="text" id="endpointInput" placeholder="Upload Swagger to search..." disabled autocomplete="off">
                     <div class="dropdown-menu" id="endpointDropdown"></div>
                 </div>
-                <div class="step-group config-mode" data-mode="outbound">
+                <div class="step-group">
                     <label class="step-label">
                         <span class="step-label-left">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -2202,7 +1553,7 @@
                     <input type="file" id="bodFile" accept=".xml" onchange="processBOD()">
                     <div id="bodFileNameBadge" style="font-size:0.7rem; color:#34d399; font-family:var(--font-mono); margin-top:0.4rem; display:none; word-break:break-all;"></div>
                 </div>
-                <div class="step-group config-mode" data-mode="outbound">
+                <div class="step-group">
                     <label class="step-label">
                         <span class="step-label-left">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
@@ -2212,61 +1563,6 @@
                     <input type="text" id="objectName" placeholder="e.g., ChartofAccountsMed" onkeyup="updateGenerators(); updateInboundGenerators(); updateSidebarRailStatus();">
                 </div>
                 
-
-                <!-- Mode-specific configs (shown based on selected module) -->
-                <div class="config-mode" data-mode="b2b" style="display:none;">
-                    <div class="step-group">
-                        <label class="step-label"><span class="step-label-left">Source BOD</span></label>
-                        <input type="file" accept=".xml" onchange="b2bLoadFile('source', this)">
-                        <div id="b2bSourceBadge" style="font-size:0.7rem;color:#6ee7b7;margin-top:0.3rem;"></div>
-                    </div>
-                    <div class="step-group">
-                        <label class="step-label"><span class="step-label-left">Target BOD</span></label>
-                        <input type="file" accept=".xml" onchange="b2bLoadFile('target', this)">
-                        <div id="b2bTargetBadge" style="font-size:0.7rem;color:#6ee7b7;margin-top:0.3rem;"></div>
-                    </div>
-                    <div class="step-group">
-                        <button type="button" class="btn-secondary" style="width:100%;" onclick="b2bAutoMatch()">Auto-match</button>
-                    </div>
-                </div>
-
-                <div class="config-mode" data-mode="j2j" style="display:none;">
-                    <div class="step-group">
-                        <label class="step-label"><span class="step-label-left">Source JSON</span></label>
-                        <input type="file" id="j2jSourceFile" accept=".json,application/json" onchange="j2jLoadFile('source', this)">
-                        <div id="j2jSourceBadge" style="font-size:0.7rem;color:#fbbf24;margin-top:0.3rem;">No file</div>
-                    </div>
-                    <div class="step-group">
-                        <label class="step-label"><span class="step-label-left">Target JSON</span></label>
-                        <input type="file" id="j2jTargetFile" accept=".json,application/json" onchange="j2jLoadFile('target', this)">
-                        <div id="j2jTargetBadge" style="font-size:0.7rem;color:#6ee7b7;margin-top:0.3rem;">No file</div>
-                    </div>
-                    <div class="step-group">
-                        <label class="toggle-label"><input type="checkbox" id="j2jSingleRecord" checked onchange="j2jGenerateScriptOnly()"> One record</label>
-                        <label class="toggle-label" style="margin-top:0.4rem;"><input type="checkbox" id="j2jUseLibrary" checked onchange="j2jGenerateScriptOnly()"> Use json_to_json</label>
-                    </div>
-                    <div class="step-group">
-                        <button type="button" class="btn-secondary" style="width:100%;margin-bottom:0.4rem;" onclick="j2jAutoMatch()">Auto-match</button>
-                        <button type="button" class="btn-secondary" style="width:100%;margin-bottom:0.4rem;" onclick="j2jAddRow()">+ Field</button>
-                        <button type="button" class="btn-primary" style="width:100%;" onclick="j2jGenerateAndRun()">▶ Generate & Run</button>
-                    </div>
-                </div>
-
-                <div class="config-mode" data-mode="schema" style="display:none;">
-                    <div class="step-group">
-                        <label class="step-label"><span class="step-label-left">Schema</span></label>
-                        <p class="schema-hint">Paste a sample JSON in the workspace. Set the object name, then Export the Infor ZIP. No left-rail files required.</p>
-                    </div>
-                </div>
-                <div class="config-mode" data-mode="pulse" style="display:none;">
-                    <div class="step-group">
-                        <label class="step-label"><span class="step-label-left">Pulse</span></label>
-                        <p class="schema-hint">Design the workflow, brand, and actions in the workspace. Import or export an ION Pulse ZIP from the module header.</p>
-                    </div>
-                </div>
-                <div class="config-mode" data-mode="outbound" style="display:none;"></div>
-                <div class="config-mode" data-mode="inbound" style="display:none;"></div>
-
                 <div class="btn-group">
                     <button class="btn-primary" id="btnZip" onclick="generatePackage()" disabled>Export Integration .ZIP</button>
                 </div>
@@ -2290,6 +1586,9 @@
                     <span class="rail-dot"></span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                 </button>
+                <a href="https://www.linkedin.com/in/thekakodkar/" target="_blank" rel="noopener noreferrer" class="rail-btn" title="Connect on LinkedIn" style="background:linear-gradient(135deg,#0a66c2,#0077b5);color:#fff;border-color:transparent;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
                 <button type="button" class="rail-btn rail-export" id="railBtnZip" onclick="generatePackage()" disabled title="Export Integration .ZIP Stack">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </button>
@@ -2299,23 +1598,38 @@
         <!-- WORKSPACE PANEL -->
         <div class="panel main-panel">
             <div class="mobile-topbar">
-                <button type="button" class="btn-secondary" style="flex:0 0 auto; padding:0.45rem 0.85rem; font-size:0.72rem;" onclick="openMobileSidebar()">☰ Modules &amp; inputs</button>
+                <div class="ion-logo" style="font-size:1.1rem;">Infor <span>OS</span></div>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <a href="https://www.linkedin.com/in/thekakodkar/" target="_blank" rel="noopener noreferrer" class="linkedin-connect-btn" style="padding:0.35rem 0.7rem; font-size:0.68rem;" title="Connect on LinkedIn">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <button type="button" class="btn-secondary" style="flex:0 0 auto; padding:0.45rem 0.85rem; font-size:0.72rem;" onclick="openMobileSidebar()">
+                        ☰ Spec & BOD Config
+                    </button>
+                </div>
             </div>
-                        
-
-
+                        <div class="tabs">
+                <div class="tab active" onclick="switchTab('mapper', this)">Outbound Map</div>
+                <div class="tab" onclick="switchTab('xslt', this)">Gateway Engine</div>
+                <div class="tab" onclick="switchTab('python', this)">Agentic Engine</div>
+                <div class="tab j2j-tab" onclick="switchTab('j2j', this)">JSON → JSON</div>
+                <div class="tab inbound-tab" onclick="switchTab('inbound', this)">Inbound API ➔ ERP</div>
+                <div class="tab b2b-tab" onclick="switchTab('b2b', this)">BOD ↔ BOD</div>
+                <div class="tab schema-tab" onclick="switchTab('schema', this)">Object Schema</div>
+                <div class="tab pulse-tab" onclick="switchTab('pulse', this)" style="margin-left: auto;">ION Pulse Email Studio</div>
+            </div>
 
             <!-- OUTBOUND MAPPER -->
             <div id="tab-mapper" class="tab-content active">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">Outbound</span>
-                        <span class="module-hint">BOD → API</span>
-                    </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact btn-compact-history" onclick="openMappingHistoryModal()" title="History">History</button>
-                        <button type="button" class="btn-tree-toggle" id="btnToggleBodTreeOut" onclick="toggleBodTreePanel('outbound')">Tree</button>
-                        <label class="toggle-label compact"><input type="checkbox" id="showOptional" onchange="toggleOptional()"> Opt</label>
+                <div class="mapper-header">
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Map API fields ← BOD paths. <span style="color:#60a5fa;font-weight:600;">Merge</span> · <span style="color:#fbbf24;font-weight:600;">IF/CASE</span> · <span style="color:#a78bfa;font-weight:600;">Omit empty</span> · <span style="color:#38bdf8;font-weight:600;">Tag[@name=…]</span> (v2.8 UserArea). Click the XML tree to insert paths.</span>
+                    <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+                        <button type="button" class="btn-compact btn-compact-history" onclick="openMappingHistoryModal()" title="View, restore, or smart-reapply saved BOD/API mappings">
+                            <span>History (<span id="historyCountBadge">0</span>)</span>
+                        </button>
+                        <button type="button" class="btn-compact btn-compact-ghost" onclick="saveMappingSnapshot(true)" title="Save current mapping snapshot to history">Save Snapshot</button>
+                        <button type="button" class="btn-tree-toggle" id="btnToggleBodTreeOut" onclick="toggleBodTreePanel('outbound')">View XML BOD Tree</button>
+                        <label class="toggle-label"><input type="checkbox" id="showOptional" onchange="toggleOptional()"> Show Optional Schema Fields</label>
                     </div>
                 </div>
                 <div class="mapper-split-container" id="outboundMapperSplit">
@@ -2342,14 +1656,8 @@
 
             <!-- OUTBOUND XSLT -->
             <div id="tab-xslt" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">Outbound</span>
-                        <span class="module-hint">ION JSON envelope XSLT</span>
-                    </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact btn-compact-exec" onclick="simulateXSLT()">▶ Simulate</button>
-                    </div>
+                <div class="mapper-header">
+                    <span style="font-size:0.75rem; color:var(--text-muted);">XSLT for the ION JSON envelope. BOD-to-BOD XSLT lives on the BOD ↔ BOD tab.</span>
                 </div>
                 <div class="split-view">
                     <div class="editor-col">
@@ -2370,16 +1678,6 @@
             
             <!-- OUTBOUND PYTHON -->
             <div id="tab-python" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">Outbound</span>
-                        <span class="module-hint">ION Python · BODtoJSON</span>
-                    </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact btn-compact-history" onclick="openMappingHistoryModal()">History</button>
-                        <button type="button" class="btn-compact btn-compact-exec" onclick="simulatePython()">▶ Execute</button>
-                    </div>
-                </div>
                 <div class="split-view">
                     <div class="editor-col">
                         <div class="editor-col-head">
@@ -2407,20 +1705,30 @@
 
                                     <!-- JSON → JSON MAPPER -->
             <div id="tab-j2j" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">JSON → JSON</span>
-                        <span class="module-hint">Map · Script</span>
-                    </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact" onclick="j2jAutoMatch()">Match</button>
+                <div class="mapper-header">
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">
+                        Load <strong style="color:#fbbf24;">Source JSON</strong> and <strong style="color:#6ee7b7;">Target JSON</strong>,
+                        map target ← source (nested paths &amp; arrays supported in BODtoJSON 3.1). Generates ION Python via <code style="color:#fcd34d;">json_to_json</code>.
+                    </span>
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn-compact" onclick="j2jAutoMatch()">Auto-match</button>
                         <button type="button" class="btn-compact" onclick="j2jAddRow()">+ Field</button>
-                        <button type="button" class="btn-compact btn-compact-history" onclick="openMappingHistoryModal()">History</button>
-                        <button type="button" class="btn-compact btn-compact-exec" onclick="j2jGenerateAndRun()">▶ Run</button>
+                        <button type="button" class="btn-compact" onclick="j2jLoadExample()">Example</button>
+                        <button type="button" class="btn-compact btn-compact-exec" onclick="j2jGenerateAndRun()">▶ Generate &amp; Run</button>
                     </div>
                 </div>
 
                 <div class="j2j-toolbar">
+                    <div class="j2j-file-box">
+                        <label>1 · Source JSON</label>
+                        <input type="file" id="j2jSourceFile" accept=".json,application/json" onchange="j2jLoadFile('source', this)">
+                        <span class="j2j-badge" id="j2jSourceBadge">No file — or paste in the panel below</span>
+                    </div>
+                    <div class="j2j-file-box">
+                        <label>2 · Target JSON</label>
+                        <input type="file" id="j2jTargetFile" accept=".json,application/json" onchange="j2jLoadFile('target', this)">
+                        <span class="j2j-badge" id="j2jTargetBadge">No file — or paste in the panel below</span>
+                    </div>
                     <div class="j2j-toggles">
                         <label class="toggle-label">
                             <input type="checkbox" id="j2jSingleRecord" checked onchange="j2jGenerateScriptOnly()"> One record (not a list)
@@ -2448,7 +1756,7 @@
                             <h4 style="margin:0;">Field mapping · target ← source</h4>
                             <span class="j2j-hint" id="j2jMapStatus">0 mappings</span>
                         </div>
-                        <p class="j2j-hint">Target key ← path, "literal", {a}_{b}, or map JSON.</p>
+                        <p class="j2j-hint">Left = target key. Right = path (<code>value[0].id</code>), <code>"literal"</code>, <code>{a}_{b}</code>, or JSON <code>{"map":"lines","item":{…}}</code> (BODtoJSON 3.1).</p>
                         <div id="j2jMapRows" class="j2j-map-rows"></div>
                         <div class="j2j-sample-label">Target sample (optional)</div>
                         <textarea id="j2jTargetPreview" spellcheck="false" placeholder="Paste target/example output JSON to suggest keys…" oninput="j2jOnTargetPaste()"></textarea>
@@ -2472,22 +1780,27 @@
 
             <!-- INBOUND ENGINE -->
             <div id="tab-inbound" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">Inbound</span>
-                        <span class="module-hint">JSON → BOD</span>
+                <div class="mapper-header">
+                    <div style="display:flex; flex-direction:column; gap:0.1rem; min-width:0; flex:1;">
+                        <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-main);">Inbound API JSON ➔ ERP BOD</span>
+                        <span style="font-size: 0.64rem; color: var(--text-muted);">JSON → BOD · <span style="color:#60a5fa;">Merge</span> · <span style="color:#fbbf24;">IF/CASE</span> · <code style="font-family:var(--font-mono);font-size:0.6rem;">json_to_bod</code></span>
                     </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact btn-compact-history" onclick="openMappingHistoryModal()">History</button>
-                        <button type="button" class="btn-tree-toggle" id="btnToggleBodTreeIn" onclick="toggleBodTreePanel('inbound')">Tree</button>
-                        <button type="button" class="btn-compact btn-compact-exec" onclick="runInboundAndShowOutput()">▶ Run</button>
+                    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                        <button type="button" class="btn-tree-toggle" id="btnToggleBodTreeIn" onclick="toggleBodTreePanel('inbound')" style="padding:0.35rem 0.65rem; font-size:0.68rem;">XML Tree</button>
+                        <button type="button" class="btn-compact" style="background:rgba(139,92,246,0.2); color:#ddd6fe; border-color:rgba(139,92,246,0.45); padding:0.35rem 0.75rem; font-size:0.68rem;" onclick="runInboundAndShowOutput()">▶ Simulate</button>
                     </div>
                 </div>
 
+                <!-- Clean View Switcher (Eliminates cramped 3-column squeeze) -->
                 <div class="inbound-subbar">
+                    <div class="inbound-mode-pills">
+                        <div class="inbound-pill active" id="inPill-map" onclick="switchInboundView('map', this)">1. Field Mapping (<span id="inboundLeafCountBadge">0</span>)</div>
+                        <div class="inbound-pill" id="inPill-code" onclick="switchInboundView('code', this)">2. Agent Script &amp; XML Output</div>
+                        <div class="inbound-pill" id="inPill-split" onclick="switchInboundView('split', this)">Side-by-Side View</div>
+                    </div>
                     <div class="inbound-filter-bar">
-                        <input type="text" id="inboundNodeFilter" placeholder="Filter…" oninput="filterInboundRows(this.value)" aria-label="Filter inbound fields">
-                        <label class="toggle-label compact"><input type="checkbox" id="inboundOnlyMapped" onchange="filterInboundRows(document.getElementById('inboundNodeFilter').value)"> Mapped</label>
+                        <input type="text" id="inboundNodeFilter" placeholder="Filter target BOD nodes..." oninput="filterInboundRows(this.value)">
+                        <label class="toggle-label"><input type="checkbox" id="inboundOnlyMapped" onchange="filterInboundRows(document.getElementById('inboundNodeFilter').value)"> Mapped Only</label>
                     </div>
                 </div>
 
@@ -2523,20 +1836,6 @@
                     </div>
 
                     <!-- PANE 2: INBOUND AGENT SCRIPT & SIMULATED XML -->
-                    
-                    <div class="inbound-pane" id="inboundPaneGateway">
-                        <div class="inbound-code-grid">
-                            <div class="editor-col">
-                                <h3>Gateway · Simulated XML</h3>
-                                <textarea id="inboundGatewayXml" readonly spellcheck="false" style="color:#a7f3d0;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.05);" placeholder="Simulated BOD XML appears here after Run…"></textarea>
-                            </div>
-                            <div class="editor-col">
-                                <h3>XSLT Preview</h3>
-                                <textarea id="inboundXsltPreview" readonly spellcheck="false" placeholder="XSLT for inbound (if generated)…"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="inbound-pane" id="inboundPaneCode">
                         <div class="inbound-code-grid">
                             <div class="editor-col">
@@ -2558,15 +1857,21 @@
 
 
             <div id="tab-b2b" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">BOD ↔ BOD</span>
-                        <span class="module-hint">Map source → target</span>
+                <div class="mapper-header">
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">1. Load source and target BOD. 2. Click a target field. 3. Click a source node, or type to search source paths. XSLT updates as you map.</span>
+                    <div class="b2b-toolbar">
+                        <label class="b2b-files">Source BOD
+                            <input type="file" accept=".xml" onchange="b2bLoadFile('source', this)">
+                            <span id="b2bSourceBadge" style="color:#6ee7b7;"></span>
+                        </label>
+                        <label class="b2b-files">Target BOD
+                            <input type="file" accept=".xml" onchange="b2bLoadFile('target', this)">
+                            <span id="b2bTargetBadge" style="color:#6ee7b7;"></span>
+                        </label>
+                        <button type="button" class="btn-compact" onclick="b2bAutoMatch()">Auto-match by name</button>
                     </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact" onclick="b2bAutoMatch()">Match</button>
-                        <label class="toggle-label compact"><input type="checkbox" id="b2bShowOptional" onchange="b2bFilterRows()"> Opt</label>
-                        <button type="button" class="btn-compact btn-compact-history" onclick="openMappingHistoryModal()">History</button>
+                    <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                        <label class="toggle-label"><input type="checkbox" id="b2bShowOptional" onchange="b2bFilterRows()"> Show Optional Fields</label>
                     </div>
                 </div>
                 <div class="mapper-split-container with-tree" id="b2bSplit">
@@ -2613,14 +1918,15 @@
 
             <!-- OBJECT SCHEMA DESIGNER (Infor Data Catalog ZIP) — simple: paste sample → export -->
             <div id="tab-schema" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">Schema</span>
-                        <span class="module-hint">Paste sample → Export</span>
-                    </div>
-                    <div class="module-actions">
-                        <button type="button" class="btn-compact" onclick="schemaLoadMediusSample()">Example</button>
-                        <button type="button" class="btn-compact btn-compact-exec" onclick="schemaOneClickExport()">Export</button>
+                <div class="mapper-header">
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">
+                        Paste a <strong style="color:#6ee7b7;">JSON sample</strong> (OData response or one record).
+                        Click <strong style="color:#fbbf24;">Export Infor ZIP</strong> — schema is inferred automatically.
+                        Import in <code style="color:#a5b4fc;">ION → Data Catalog → Object Schemas</code>.
+                    </span>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn-schema" onclick="schemaLoadMediusSample()">Load example</button>
+                        <button type="button" class="btn-schema primary" onclick="schemaOneClickExport()">⬇ Export Infor ZIP</button>
                     </div>
                 </div>
                 <div class="schema-layout" style="grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(240px, 320px);">
@@ -2676,7 +1982,7 @@
                     <div class="schema-card">
                         <h4>Schema preview</h4>
                         <pre class="schema-preview" id="schemaPreview" style="min-height:360px;">Paste a sample and export — preview updates when you export or click Refresh.</pre>
-                        <button type="button" class="btn-compact btn-schema" onclick="schemaPreviewFromSample()">Refresh preview</button>
+                        <button type="button" class="btn-schema" onclick="schemaPreviewFromSample()">Refresh preview</button>
                     </div>
                 </div>
                 <!-- hidden legacy hooks so older JS does not throw -->
@@ -2692,17 +1998,17 @@
 
             <!-- ION PULSE EMAIL & APPROVAL STUDIO -->
             <div id="tab-pulse" class="tab-content">
-                <div class="mapper-header clean">
-                    <div class="module-title">
-                        <span class="module-name">Pulse</span>
-                        <span class="module-hint">Workflow · Brand · Actions · Sample</span>
+                <div class="mapper-header">
+                    <div style="display:flex; flex-direction:column; gap:0.1rem; min-width:0; flex:1;">
+                        <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-main);">ION Pulse Email Studio</span>
+                        <span style="font-size: 0.64rem; color: var(--text-muted);">Workflow · branding · sample data · export <span style="font-family:var(--font-mono); color:#60a5fa;">.zip</span></span>
                     </div>
-                    <div class="module-actions">
-                        <label class="btn-compact" style="cursor:pointer;" title="Import ZIP">
-                            Import
+                    <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+                        <label class="btn-secondary" style="padding: 0.35rem 0.7rem; font-size:0.66rem; cursor:pointer; border-radius:7px; text-transform:uppercase; font-weight:600;">
+                            Import ZIP
                             <input type="file" id="importPulseZip" accept=".zip" style="display:none;" onchange="importPulsePackage()">
                         </label>
-                        <button type="button" class="btn-compact btn-compact-exec" onclick="exportPulseZip()" title="Export ZIP">Export</button>
+                        <button class="btn-pulse" style="width:auto; padding: 0.4rem 0.9rem; flex: 0 0 auto; font-size:0.7rem;" onclick="exportPulseZip()">Download .ZIP</button>
                     </div>
                 </div>
 
@@ -2710,10 +2016,10 @@
                     <!-- LEFT CONTROLS WITH CLEAN SUB-TABS -->
                     <div class="pulse-controls">
                         <div class="pulse-subtabs">
-                            <div class="pulse-subtab active" onclick="switchPulseSubtab('workflow', this)">Workflow</div>
+                            <div class="pulse-subtab active" onclick="switchPulseSubtab('workflow', this)">1. Workflow</div>
                             <div class="pulse-subtab" onclick="switchPulseSubtab('brand', this)">2. Brand &amp; Theme</div>
                             <div class="pulse-subtab" onclick="switchPulseSubtab('actions', this)">3. Actions &amp; Labels</div>
-                            <div class="pulse-subtab" onclick="switchPulseSubtab('previewdata', this)">Sample</div>
+                            <div class="pulse-subtab" onclick="switchPulseSubtab('previewdata', this)">4. Sample Data</div>
                         </div>
                         <div class="pulse-fold-bar">
                             <span class="fold-hint">Click section headers to expand / collapse</span>
@@ -3121,7 +2427,11 @@
 
     <script>
 
-        // Context menu restored — standard browser ergonomics.
+        // Disable right-click / context menu (studio UI)
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            return false;
+        }, true);
         // --- EMBEDDED INFOR STANDARD PULSE ASSETS ---
         const INFOR_ASSETS = {
             "logo.png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABp0lEQVR42u2XsWsTYRjGf9/dNblewhlTk0IiJVgKVqWQrermEFQQM2VI2slNxT9A6GIHN8dS6KAILk7SSYQOIqKbIBiDGOxgCtIMyZnkktjrOUjPJi1Zet5ZuGd8vwee3/u+w8crOET6sx82/0BGaVIM14QXwaNAJK/Dh7Mkr8OHISR8lvCj+/3yfQIBQAAQABwAmAhLNItJXl+NO7WUJrF6Uaecn2CrkODNtTiFjDrgbxaT5FIhAG5OhWkWk9yb1Y4+gXFZsH7lJNfTYW69NTj3os6nxg5rl3QWzqgD3gfZKLJweQW5dIgZXeb5Zpd3279o9G2WPrQAuLuvwy+GxYyusDg97i5AJiID8L1jObXt7i5dy3beAL61LJ58Nbk/FyGqCPcANtt/gk9rf8MSqoQqC+dtTw8/ttFkwZ2zmnsAr2p9qj8tChmV+cQYsZBgORsFYKViDnjrvV0elducjynuAZiWzY2NBi+3ejy+fILP+VNciCncfm/wtGoe8K9UTGodK/iOA4AA4BgBHHYueSWjNCn+jxX4MYW9TGnU5erFcSr8Ps9/AwzGhc3ut8aLAAAAAElFTkSuQmCC",
@@ -3184,86 +2494,6 @@ NOTIFICATION_PRIORITY = NOTIFICATION
         /** arrayKey -> [childFieldNames] that must be non-empty or the whole item is skipped */
         let outboundItemGates = {};
 
-        const FILE_WARN_BYTES = 8 * 1024 * 1024;
-        const FILE_MAX_BYTES = 20 * 1024 * 1024;
-
-        function notify(message, opts) {
-            const o = opts || {};
-            const level = o.level || 'info';
-            const context = o.context ? ' · ' + o.context : '';
-            const toast = document.getElementById('osToast');
-            if (!toast) return;
-            toast.textContent = String(message || '') + context;
-            toast.classList.remove('level-info', 'level-warn', 'level-error', 'level-ok');
-            toast.classList.add('level-' + level, 'show');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
-        }
-
-        function guardFileSize(file, label) {
-            if (!file) return true;
-            if (file.size > FILE_MAX_BYTES) {
-                notify(label + ' is ' + Math.round(file.size / 1048576) + ' MB. Limit is 20 MB.', { level: 'error', context: label });
-                return false;
-            }
-            if (file.size > FILE_WARN_BYTES) {
-                notify(label + ' is large (' + Math.round(file.size / 1048576) + ' MB). Parsing may take a moment.', { level: 'warn', context: label });
-            }
-            return true;
-        }
-
-        function resetMappingState(opts) {
-            const o = opts || {};
-            outboundRules = {};
-            inboundRules = {};
-            outboundOmit = {};
-            inboundOmit = {};
-            outboundArrayOmit = {};
-            outboundArrayWhere = {};
-            outboundItemGates = {};
-            exprTokensState = { outbound: {}, inbound: {} };
-            try { sampleKeyCache = { xml: null, keys: [] }; } catch (e) {}
-            lastFocusedOutboundInput = null;
-            lastFocusedOutboundTarget = null;
-            lastFocusedInboundTarget = null;
-            lastFocusedInboundInput = null;
-            if (o.reason) notify(o.reason, { level: 'info', context: 'reset' });
-        }
-
-        function updateBreadcrumb() {
-            const tab = document.querySelector('#mainIconNav .app-tab.active');
-            const id = tab ? tab.dataset.tab : 'mapper';
-            const meta = (typeof MODULE_META !== 'undefined' && MODULE_META[id]) || { domain: 'API', label: 'Outbound' };
-            const set = (elId, val) => { const el = document.getElementById(elId); if (el) el.textContent = val || '—'; };
-            set('crumbDomain', meta.domain || tab?.dataset.domain || 'API');
-            set('crumbMode', meta.label || 'Outbound');
-            const spec = (document.getElementById('swaggerFileNameBadge')?.textContent || '').replace(/^Loaded:\s*/, '');
-            const bod = (document.getElementById('bodFileNameBadge')?.textContent || '').replace(/^Loaded:\s*/, '');
-            const ep = document.getElementById('endpointInput')?.value || '';
-            set('crumbSpec', spec || 'No spec');
-            set('crumbEndpoint', ep || 'No endpoint');
-            set('crumbBod', bod || 'No BOD');
-        }
-
-        function updateNavStatus() {
-            const mark = (tab, loaded, rules) => {
-                const btn = document.querySelector('#mainIconNav .app-tab[data-tab="' + tab + '"]');
-                if (!btn) return;
-                btn.classList.toggle('loaded', !!loaded);
-                btn.classList.toggle('has-rules', !!rules);
-            };
-            mark('mapper', !!(swaggerData || bodXmlDoc), Object.keys(outboundRules).length);
-            mark('inbound', !!(swaggerData || bodXmlDoc), Object.keys(inboundRules).length);
-            let b2bLoaded = false;
-            try { b2bLoaded = !!(window.bod2 && (bod2.source || bod2.target)); } catch (e) {}
-            mark('b2b', b2bLoaded, false);
-            const j2jIn = document.getElementById('j2jSampleIn');
-            mark('j2j', !!(j2jIn && j2jIn.value.trim()), false);
-            const schemaPaste = document.getElementById('schemaPaste');
-            mark('schema', !!(schemaPaste && schemaPaste.value.trim()), false);
-            mark('pulse', false, false);
-        }
-
         function switchTab(tabId, el) {
             try { if (tabId === 'pulse') setTimeout(wirePulseCardCollapses, 0); } catch (e) {}
             try { if (tabId === 'schema') { schemaOnTypeChange(); schemaRenderFields(); schemaRefreshPreview(); } } catch (e) {}
@@ -3271,187 +2501,14 @@ NOTIFICATION_PRIORITY = NOTIFICATION
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             if (el) el.classList.add('active');
-            const pane = document.getElementById('tab-' + tabId);
-            if (pane) pane.classList.add('active');
-
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
             if (tabId === 'xslt' || tabId === 'python') updateGenerators();
             if (tabId === 'inbound') updateInboundGenerators();
             if (tabId === 'b2b') renderB2b();
             if (tabId === 'pulse') renderPulsePreview();
             if (tabId === 'j2j') { try { j2jRenderRows(); j2jGenerateScriptOnly(); } catch (e) {} }
         }
-
-        (function wireModuleKeys() {
-            const nav = document.getElementById('mainIconNav');
-            const order = ['mapper', 'inbound', 'b2b', 'j2j', 'schema', 'pulse'];
-            if (nav) {
-                nav.addEventListener('keydown', function (e) {
-                    const tabs = Array.from(nav.querySelectorAll('.app-tab'));
-                    const i = tabs.indexOf(document.activeElement);
-                    if (i < 0) return;
-                    let next = -1;
-                    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-                    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-                    else if (e.key === 'Home') next = 0;
-                    else if (e.key === 'End') next = tabs.length - 1;
-                    if (next < 0) return;
-                    e.preventDefault();
-                    tabs[next].click();
-                });
-            }
-            document.addEventListener('keydown', function (e) {
-                if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-                if (e.key < '1' || e.key > '6') return;
-                const t = e.target;
-                if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
-                if (document.querySelector('.modal-overlay.active, .history-drawer.open, [role="dialog"][open]')) return;
-                const btn = document.querySelector('#mainIconNav .app-tab[data-tab="' + order[Number(e.key) - 1] + '"]');
-                if (!btn) return;
-                e.preventDefault();
-                btn.click();
-            });
-        })();
-
-        function toggleNavDropdown() {
-            const dd = document.getElementById('mainNavDropdown');
-            if (dd) dd.classList.toggle('open');
-        }
-        const MODULE_META = {
-            mapper:  { label: 'Outbound',     domain: 'API',        mode: 'outbound', sub: 'outbound', hint: 'BOD → API',          detail: 'Swagger · Endpoint · BOD' },
-            inbound: { label: 'Inbound',      domain: 'API',        mode: 'inbound',  sub: 'inbound',  hint: 'JSON → BOD',         detail: 'Swagger · Endpoint · BOD' },
-            b2b:     { label: 'BOD ↔ BOD',    domain: 'Transform',  mode: 'b2b',      sub: 'b2b',       hint: 'Source → Target',    detail: 'Source BOD · Target BOD' },
-            j2j:     { label: 'JSON → JSON',  domain: 'Transform',  mode: 'j2j',      sub: 'j2j',       hint: 'Map · Script',       detail: 'Source JSON · Target JSON' },
-            schema:  { label: 'Schema',       domain: 'Governance', mode: 'schema',   sub: 'schema',       hint: 'Paste · Export',     detail: 'Sample JSON · Object name' },
-            pulse:   { label: 'Pulse',        domain: 'Governance', mode: 'pulse',    sub: 'pulse',       hint: 'Workflow · Brand',   detail: 'Artifact · Steps · Brand' }
-        };
-
-        function setSharedSubBar(which, hint) {
-            const bar = document.getElementById('sharedSubBar');
-            if (!bar) return;
-            bar.querySelectorAll('.sub-group').forEach(g => { g.hidden = g.dataset.for !== which; });
-            bar.hidden = !which;
-            const hintEl = document.getElementById('subBarHint');
-            if (hintEl) hintEl.textContent = hint || '';
-        }
-
-        function selectNavItem(el, tabId) {
-            document.querySelectorAll('.app-tab, .module-nav-btn, .icon-nav-btn, .nav-item').forEach(i => {
-                i.classList.remove('active');
-                i.removeAttribute('aria-current');
-                if (i.hasAttribute('aria-selected')) i.setAttribute('aria-selected', 'false');
-            });
-            if (el) {
-                el.classList.add('active');
-                el.setAttribute('aria-current', 'page');
-                el.setAttribute('aria-selected', 'true');
-            }
-            switchTab(tabId, null);
-            const meta = MODULE_META[tabId] || MODULE_META.mapper;
-            updateLeftConfigMode(meta.mode);
-            setSharedSubBar(meta.sub, meta.hint);
-            const ws = document.getElementById('appWorkspaceLabel');
-            if (ws) ws.textContent = meta.label;
-            const kicker = document.getElementById('inspectorKicker');
-            const detail = document.getElementById('inspectorDetail');
-            if (kicker) kicker.textContent = meta.label;
-            if (detail) detail.textContent = meta.detail;
-            if (tabId === 'mapper') switchOutboundSub('mapper');
-            if (tabId === 'b2b') { const b=document.querySelector('#subB2b .sub-tab[data-sub="map"]'); if(b) b.click(); }
-            if (tabId === 'j2j') { const b=document.querySelector('#subJ2j .sub-tab[data-sub="map"]'); if(b) b.click(); }
-            if (window.innerWidth <= 860) closeMobileSidebar();
-            try { updateBreadcrumb(); updateNavStatus(); } catch (e) {}
-            if (el && typeof el.focus === 'function') {
-                try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
-            }
-        }
-        document.addEventListener('click', function(e) {
-            const dd = document.getElementById('mainNavDropdown');
-            if (dd && !dd.contains(e.target)) dd.classList.remove('open');
-        });
-
-
-        
-        
-
-        function syncViewTabs(btn){ if(!btn||!btn.parentElement) return; btn.parentElement.querySelectorAll('.sub-tab').forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');}); }
-        function schemaView(view,btn){ syncViewTabs(btn); if(view==='preview'){ try{schemaPreviewFromSample();}catch(e){} const el=document.getElementById('schemaPreview'); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); } else { const el=document.getElementById('schemaPasteRaw'); if(el){el.scrollIntoView({behavior:'smooth',block:'nearest'}); el.focus({preventScroll:true});} } if(window.innerWidth<=860) closeMobileSidebar(); }
-        function pulseView(view,btn){ syncViewTabs(btn); const tabs=document.querySelectorAll('#tab-pulse .pulse-subtab'); const order=['workflow','brand','actions','previewdata']; const el=tabs[order.indexOf(view)]; try{switchPulseSubtab(view,el);}catch(e){} if(window.innerWidth<=860) closeMobileSidebar(); }
-        function toggleNavGroup(btn){ const g=btn.parentElement; const open=g.classList.toggle('collapsed')===false; btn.setAttribute('aria-expanded',open?'true':'false'); }
-        function switchModuleView(mod, view, btn) {
-            // Toggle active state on the sub-nav buttons
-            const parent = btn && btn.parentElement;
-            if (parent) {
-                parent.querySelectorAll('.outbound-sub').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            }
-            // For B2B and J2J, show/hide the code section
-            if (mod === 'b2b') {
-                const code = document.querySelector('#tab-b2b .b2b-code');
-                const map = document.querySelector('#tab-b2b .mapper-split-container');
-                if (code) code.style.display = (view === 'gateway') ? '' : 'none';
-                if (map) map.style.display = (view === 'map') ? '' : 'none';
-            }
-            if (mod === 'j2j') {
-                const tab = document.getElementById('tab-j2j');
-                if (!tab) return;
-                const code = tab.querySelector('.j2j-code-grid');
-                // Hide all non-code sections when on Gateway
-                Array.from(tab.children).forEach(child => {
-                    if (child.classList.contains('mapper-header') && child.querySelector('.inline-subnav')) return; // keep the sub-nav header
-                    if (child === code) {
-                        child.style.display = (view === 'gateway') ? '' : 'none';
-                    } else if (!child.classList.contains('mapper-header')) {
-                        child.style.display = (view === 'map') ? '' : 'none';
-                    } else if (child.querySelector('.inline-subnav')) {
-                        child.style.display = '';
-                    } else {
-                        child.style.display = (view === 'map') ? '' : 'none';
-                    }
-                });
-                if (code) code.style.display = (view === 'gateway') ? '' : 'none';
-            }
-        }
-
-        function switchOutboundSub(subId, btn) {
-            document.querySelectorAll('#subOutbound .sub-tab').forEach(b => {
-                const on = b.getAttribute('data-sub') === subId;
-                b.classList.toggle('active', on);
-                b.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-            ['mapper','xslt','python'].forEach(id => {
-                const el = document.getElementById('tab-' + id);
-                if (el) el.classList.remove('active');
-            });
-            const target = document.getElementById('tab-' + subId);
-            if (target) target.classList.add('active');
-            if (subId === 'xslt' || subId === 'python') {
-                try { updateGenerators(); } catch(e) {}
-            }
-            document.querySelectorAll('.app-tab').forEach(i => {
-                const on = i.dataset.tab === 'mapper';
-                i.classList.toggle('active', on);
-                if (on) i.setAttribute('aria-current', 'page');
-                else i.removeAttribute('aria-current');
-            });
-            updateLeftConfigMode('outbound');
-            setSharedSubBar('outbound', 'BOD → API');
-            const hint = { mapper: 'Mapper', xslt: 'XSLT', python: 'Python' }[subId] || subId;
-            const hintEl = document.getElementById('subBarHint');
-            if (hintEl) hintEl.textContent = 'Outbound · ' + hint;
-        }
-
-        function updateLeftConfigMode(mode) {
-            // Show/hide mode-specific config groups in the left sidebar
-            document.querySelectorAll('.config-mode').forEach(el => {
-                const dm = el.getAttribute('data-mode');
-                const show = (dm === mode) || (dm === 'shared') || (dm === 'outbound' && (mode === 'outbound' || mode === 'inbound'));
-                el.style.display = show ? '' : 'none';
-            });
-            // Persistent sub-nav only for outbound
-            const bar = document.getElementById('persistentOutSub');
-            if (bar) bar.style.display = (mode === 'outbound') ? 'flex' : 'none';
-        }
-
 
         function toggleOptional() {
             const show = document.getElementById('showOptional').checked;
@@ -3504,8 +2561,6 @@ NOTIFICATION_PRIORITY = NOTIFICATION
             if (railBod) railBod.classList.toggle('loaded', !!bodXmlDoc);
             if (railPackage) railPackage.classList.toggle('loaded', document.getElementById('objectName').value.trim().length > 0);
             if (railZip) railZip.disabled = document.getElementById('btnZip').disabled;
-            const appZip = document.getElementById('appBtnZip');
-            if (appZip) appZip.disabled = document.getElementById('btnZip').disabled;
         }
 
         // --- SWAGGER PARSING ---
@@ -3515,7 +2570,11 @@ NOTIFICATION_PRIORITY = NOTIFICATION
             activeEndpointId = null;
             activeTargetSchema = null;
             apiProperties = [];
-            resetMappingState();
+            outboundRules = {};
+            inboundRules = {};
+            exprTokensState = { outbound: {}, inbound: {} };
+            lastFocusedOutboundInput = null;
+            lastFocusedInboundTarget = null;
 
             const epInput = document.getElementById('endpointInput');
             if (epInput) {
@@ -3552,7 +2611,6 @@ NOTIFICATION_PRIORITY = NOTIFICATION
             const fileEl = document.getElementById('swaggerFile');
             const file = fileEl.files[0];
             if (!file) return;
-            if (!guardFileSize(file, 'OpenAPI')) { fileEl.value = ''; return; }
             const reader = new FileReader();
             reader.onload = e => {
                 try {
@@ -3583,9 +2641,8 @@ NOTIFICATION_PRIORITY = NOTIFICATION
                         input.dispatchEvent(new Event('input'));
                     }
                     updateSidebarRailStatus();
-                    try { updateBreadcrumb(); updateNavStatus(); } catch (e) {}
                 } catch (err) {
-                    notify('Invalid OpenAPI JSON.', { level: 'error', context: 'Swagger' });
+                    alert('Invalid OpenAPI JSON.');
                 } finally {
                     // Allow re-uploading the same modified file cleanly
                     fileEl.value = '';
@@ -3606,14 +2663,12 @@ NOTIFICATION_PRIORITY = NOTIFICATION
                 const filtered = endpoints.filter(e => e.path.toLowerCase().includes(val) || e.method.toLowerCase().includes(val));
                 filtered.forEach(e => {
                     const div = document.createElement('div'); div.className = 'dropdown-item';
-                    div.innerHTML = `<span class="badge post">${escapeHtmlAttr(e.method)}</span> <span style="font-family: var(--font-mono)">${escapeHtmlAttr(e.path)}</span>`;
+                    div.innerHTML = `<span class="badge post">${e.method}</span> <span style="font-family: var(--font-mono)">${e.path}</span>`;
                     div.onclick = () => {
-                        if (activeEndpointId && activeEndpointId !== e.id) resetMappingState({ reason: 'Endpoint changed' });
                         input.value = `[${e.method}] ${e.path}`;
                         activeEndpointId = e.id;
                         dropdown.classList.remove('active');
                         renderMapper();
-                        try { updateBreadcrumb(); updateNavStatus(); } catch (err) {}
                     };
                     dropdown.appendChild(div);
                 });
@@ -3626,14 +2681,12 @@ NOTIFICATION_PRIORITY = NOTIFICATION
                     dropdown.innerHTML = '';
                     endpoints.forEach(e => {
                         const div = document.createElement('div'); div.className = 'dropdown-item';
-                        div.innerHTML = `<span class="badge post">${escapeHtmlAttr(e.method)}</span> <span style="font-family: var(--font-mono)">${escapeHtmlAttr(e.path)}</span>`;
+                        div.innerHTML = `<span class="badge post">${e.method}</span> <span style="font-family: var(--font-mono)">${e.path}</span>`;
                         div.onclick = () => {
-                            if (activeEndpointId && activeEndpointId !== e.id) resetMappingState({ reason: 'Endpoint changed' });
                             input.value = `[${e.method}] ${e.path}`;
                             activeEndpointId = e.id;
                             dropdown.classList.remove('active');
                             renderMapper();
-                            try { updateBreadcrumb(); updateNavStatus(); } catch (err) {}
                         };
                         dropdown.appendChild(div);
                     });
@@ -4640,7 +3693,6 @@ NOTIFICATION_PRIORITY = NOTIFICATION
             const fileEl = document.getElementById('bodFile');
             const file = fileEl.files[0];
             if (!file) return;
-            if (!guardFileSize(file, 'BOD')) { fileEl.value = ''; return; }
             const reader = new FileReader();
             reader.onload = e => {
                 try {
@@ -4648,7 +3700,7 @@ NOTIFICATION_PRIORITY = NOTIFICATION
                     const parser = new DOMParser();
                     const parsedDoc = parser.parseFromString(rawBodXmlString, "text/xml");
                     if (parsedDoc.querySelector('parsererror')) {
-                        notify('Invalid OAGIS XML file.', { level: 'error', context: 'BOD' });
+                        alert('Invalid OAGIS XML file.');
                         return;
                     }
                     bodXmlDoc = parsedDoc;
@@ -4657,7 +3709,14 @@ NOTIFICATION_PRIORITY = NOTIFICATION
                     extractedPaths = [];
                     extractPaths(bodXmlDoc.documentElement, "");
 
-                    resetMappingState({ reason: 'BOD replaced — rules cleared' });
+                    // Reset stale rules, merge drawers, and simulation outputs for the new BOD
+                    outboundRules = {};
+                    inboundRules = {};
+                    exprTokensState = { outbound: {}, inbound: {} };
+                    lastFocusedOutboundInput = null;
+                    lastFocusedOutboundTarget = null;
+                    lastFocusedInboundTarget = null;
+                    lastFocusedInboundInput = null;
                     ['xsltOutput', 'pythonOutput', 'inboundPythonOutput'].forEach(id => {
                         const el = document.getElementById(id);
                         if (el) el.value = '';
@@ -4763,31 +3822,26 @@ NOTIFICATION_PRIORITY = NOTIFICATION
         }
 
         // --- INBOUND VIEW CONTROLS & FILTERING ---
-        function switchInboundView(mode, el) { try{syncViewTabs(el);}catch(e){}
-            document.querySelectorAll('.inbound-pill').forEach(p => {
-                p.classList.remove('active');
-                if (p.hasAttribute('aria-selected')) p.setAttribute('aria-selected', 'false');
-            });
-            if (el) {
-                el.classList.add('active');
-                if (el.hasAttribute('aria-selected')) el.setAttribute('aria-selected', 'true');
-            }
+        function switchInboundView(mode, el) {
+            document.querySelectorAll('.inbound-pill').forEach(p => p.classList.remove('active'));
+            if (el) el.classList.add('active');
+            const grid = document.getElementById('inboundWorkspaceGrid');
             const paneMap = document.getElementById('inboundPaneMap');
-            const paneGateway = document.getElementById('inboundPaneGateway');
             const paneCode = document.getElementById('inboundPaneCode');
-            [paneMap, paneGateway, paneCode].forEach(p => { if (p) p.classList.remove('active'); });
+            if (!grid || !paneMap || !paneCode) return;
 
-            if (mode === 'map' && paneMap) {
+            grid.classList.remove('split-mode');
+            paneMap.classList.remove('active');
+            paneCode.classList.remove('active');
+
+            if (mode === 'map') {
                 paneMap.classList.add('active');
-            } else if (mode === 'gateway' && paneGateway) {
-                paneGateway.classList.add('active');
-                // Copy simulated output into gateway view if available
-                const src = document.getElementById('inboundPythonOutput');
-                const dst = document.getElementById('inboundGatewayXml');
-                if (src && dst && src.value) dst.value = src.value;
-            } else if ((mode === 'agentic' || mode === 'code') && paneCode) {
+            } else if (mode === 'code') {
                 paneCode.classList.add('active');
-                try { updateInboundGenerators(); } catch(e) {}
+                updateInboundGenerators();
+            } else {
+                grid.classList.add('split-mode');
+                updateInboundGenerators();
             }
         }
 
@@ -6189,10 +5243,6 @@ ${indent.slice(4)}`;
         // in-browser port (BODtoJSONjs), so the preview is what ION will produce.
         // ---------------------------------------------------------------------
         const BODTOJSON_VERSION = '3.1.0';
-        // PARITY: generated Python pins 3.1.0. Embedded BODtoJSONjs.VERSION is 2.8.0
-        // (see BODtoJSONjs). repeat.where, omit_if_empty, IF/CASE and Gate item are
-        // emitted by the generator. buildSafeXPath always uses local-name() steps.
-        // readIonScript rejects triple-quoted strings. Not verified against live Infor OS.
         let ionMissingMode = 'null';   // 'null' = library default, 'empty' = missing=""
 
         function setIonMissingMode(v) {
@@ -8221,8 +7271,7 @@ async function b2bSimulate() {
         .imageIcon { height: 40px; width: 48px; }
         .footer_bg { background-color: ${headerColor}; }
         .footer { width: 100%; font-size: 12px; color: ${headerTextColor}; text-align: center; }
-    
-</style>
+    </style>
 </head>
 <body style="margin:0; padding:12px; background-color:#f8fafc;">
     <table cellpadding="0" cellspacing="0" align="center">
@@ -8570,8 +7619,7 @@ async function b2bSimulate() {
                 try {
                     JSON.parse(textVal);
                 } catch (err) {
-                    notify('Invalid JSON in ' + file.name, { level: 'error', context: 'JSON→JSON' });
-                    inputEl.value = '';
+                    alert('Invalid JSON in ' + file.name + ': ' + (err.message || err));
                     return;
                 }
                 if (which === 'source') {
@@ -8587,8 +7635,7 @@ async function b2bSimulate() {
                     if (badge) badge.textContent = file.name;
                     j2jOnTargetPaste(true);
                 }
-                inputEl.value = '';
-                try { notify('Loaded ' + file.name, { level: 'ok', context: 'JSON→JSON' }); updateNavStatus(); } catch (_) {}
+                try { showToast('Loaded ' + file.name); } catch (_) {}
             };
             reader.readAsText(file);
         }
@@ -9013,7 +8060,12 @@ async function b2bSimulate() {
         let currentSwaggerTitle = '';
 
         function showToast(msg) {
-            notify(msg, { level: 'info' });
+            const toast = document.getElementById('osToast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
         }
 
         function loadMappingHistoryStore() {
@@ -10288,8 +9340,95 @@ async function b2bSimulate() {
     </script>
 
     <!-- Professional 🔗 LinkedIn FAB -->
- 
-    <!-- Content protection removed: standard browser ergonomics restored -->
+    <a href="https://www.linkedin.com/in/thekakodkar/" target="_blank" rel="noopener noreferrer" class="linkedin-fab" title="Connect with me on LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span class="fab-label">Connect on LinkedIn</span>
+    </a>
 
+    <!-- Content Protection -->
+    <script>
+    (function() {
+        // Block context menu (redundant with body attribute but stronger)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        }, true);
+
+        // Block common keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            const key = (e.key || '').toLowerCase();
+            const ctrl = e.ctrlKey || e.metaKey;
+            const shift = e.shiftKey;
+
+            // Save page
+            if (ctrl && key === 's') {
+                e.preventDefault();
+                alert('Saving this page is disabled.');
+                return false;
+            }
+            // View source
+            if (ctrl && key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+            // Select all (outside inputs)
+            if (ctrl && key === 'a' && !isEditable(e.target)) {
+                e.preventDefault();
+                return false;
+            }
+            // Copy / Cut outside editable fields
+            if (ctrl && (key === 'c' || key === 'x') && !isEditable(e.target)) {
+                e.preventDefault();
+                return false;
+            }
+            // DevTools shortcuts
+            if (key === 'f12' || (ctrl && shift && (key === 'i' || key === 'j' || key === 'c'))) {
+                e.preventDefault();
+                return false;
+            }
+            // Print
+            if (ctrl && key === 'p') {
+                e.preventDefault();
+                return false;
+            }
+        }, true);
+
+        // Block copy / cut events outside editors
+        ['copy', 'cut'].forEach(function(type) {
+            document.addEventListener(type, function(e) {
+                if (!isEditable(e.target)) {
+                    e.preventDefault();
+                    if (e.clipboardData) {
+                        e.clipboardData.setData('text/plain', '');
+                    }
+                    return false;
+                }
+            }, true);
+        });
+
+        // Block drag of content
+        document.addEventListener('dragstart', function(e) {
+            if (!isEditable(e.target)) {
+                e.preventDefault();
+            }
+        }, true);
+
+        function isEditable(el) {
+            if (!el) return false;
+            const tag = (el.tagName || '').toLowerCase();
+            if (tag === 'textarea' || tag === 'input' || tag === 'select') return true;
+            if (el.isContentEditable) return true;
+            // Check if inside an allowed editor
+            return !!(el.closest && el.closest('textarea, input, select, [contenteditable="true"], .schema-preview, #xsltOutput, #pythonOutput, #inboundPythonOutput, #j2jPython, #j2jSampleOut, #b2bXslt, #b2bSim'));
+        }
+
+        // Discourage selecting text on the page body
+        document.addEventListener('selectstart', function(e) {
+            if (!isEditable(e.target)) {
+                e.preventDefault();
+            }
+        }, true);
+    })();
+    </script>
 <footer class="v2-footer"><span>© 2026 ION Studio · MIT License</span><span class="v2-footer-links"><a href="https://github.com/thekakodkar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/thekakodkar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></span></footer></body>
 </html>
